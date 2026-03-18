@@ -1,0 +1,30 @@
+name: CI Pipeline
+
+on:
+  pull_request:
+  push:
+    branches:
+          -develop
+
+jobs:
+  frontend-build:
+    runs-on: ubuntu.latest
+
+  defaults:
+  run:
+  working-directory: frontend
+
+  steps:
+
+    - name: Chekout repository
+      uses: actions/Chekout@4
+
+    - name: Setup Node
+      uses: actions/setup-node@4
+      with:
+        node-version: '20'
+    - name: install dependencies
+      run: npm install
+
+    - name: Build frontend
+      run: npm run build
